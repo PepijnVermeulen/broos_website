@@ -21,6 +21,7 @@ const SHOWS = [
   { date: "2026-10-25", time: "21:00", venue: "USBB Festival, de Nijverheid", city: "Utrecht" },
   { date: "2026-11-01", time: "16:30", venue: "Gigant muziekcafe", city: "Apeldoorn" },
   { date: "2026-11-19", time: "21:30", venue: "Nablijfklub, Kantine", city: "Utrecht", tickets: "https://broedutrecht.nl/event/nablijf-klup-broed-editie/?utm_source=ig&utm_medium=social&utm_content=link_in_bios" },
+  { date: "2027-01-08", time: "20:00", venue: "Cinetol", city: "Amsterdam", support: ["JAZDA"], tickets: "https://cinetol.stager.co/shop/cinetol-tickets/events/111729970" },
   { date: "2027-01-17", time: "16:30", venue: "Café Averechts", city: "Utrecht", type: "akoestisch" },
   { date: "2027-02-05", time: "20:00", venue: "Tivoli Vredenburg", city: "Utrecht", tickets: "https://www.tivolivredenburg.nl/agenda/88615750/broos-05-02-2027", soldOut: true },
   { date: "2027-02-12", time: "21:30", venue: "Café Classen", city: "Arnhem" },
@@ -75,7 +76,7 @@ function showToHTML(show) {
   else if (show.tickets) action = `<a class="tickets" data-track="${esc(`tickets: ${show.venue} (${show.city}, ${show.date})`)}" href="${esc(show.tickets)}" target="_blank" rel="noopener">Tickets <span class="arrow" aria-hidden="true">→</span></a>`;
   else                   action = `<span class="free">Gratis</span>`;
 
-  const meta = [esc(show.city), show.time ? `${esc(show.time)} uur` : ""].filter(Boolean).join(" · ");
+  const meta = [esc(show.city), show.time ? esc(show.time) : ""].filter(Boolean).join(" · ");
   const support = show.support && show.support.length
     ? `<span class="support">+ ${show.support.map(esc).join(" + ")}</span>` : "";
   const type = isAcoustic(show)
