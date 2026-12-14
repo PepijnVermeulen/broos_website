@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BROOS: dromen &amp; dansen</title>
-  <meta name="description" content="BROOS: dromen &amp; dansen. Shows, muziek en boekingen.">
+  <title>BROOS | Muziek, shows &amp; updates · gemaakt in Utrecht</title>
+  <meta name="description" content="BROOS is een zevenkoppige band uit Utrecht. Bekijk de komende shows, luister naar de nieuwe single Rode Wijn en boek BROOS voor je podium, festival of feest.">
 
   <!-- Link preview -->
   <meta property="og:title" content="BROOS">
@@ -16,6 +16,37 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="BROOS logo op een live foto van de band">
   <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://broos-deband.nl/">
+
+  <!-- Who BROOS is, for search engines (shows are added by js/main.js) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "@id": "https://broos-deband.nl/#band",
+    "name": "BROOS",
+    "url": "https://broos-deband.nl/",
+    "logo": "https://broos-deband.nl/img/logo-square.png",
+    "image": "https://broos-deband.nl/img/og-image.jpg",
+    "description": "Zevenkoppige band uit Utrecht.",
+    "email": "broos.deband@gmail.com",
+    "foundingLocation": { "@type": "Place", "name": "Utrecht, Nederland" },
+    "sameAs": [
+      "https://www.instagram.com/broos.deband/",
+      "https://open.spotify.com/artist/0oiVr79iOP4RkkBZZbMYUB"
+    ],
+    "member": [
+      { "@type": "OrganizationRole", "roleName": "zang",     "member": { "@type": "Person", "name": "Roos" } },
+      { "@type": "OrganizationRole", "roleName": "toetsen",  "member": { "@type": "Person", "name": "Pepijn" } },
+      { "@type": "OrganizationRole", "roleName": "gitaar",   "member": { "@type": "Person", "name": "Stan" } },
+      { "@type": "OrganizationRole", "roleName": "trombone", "member": { "@type": "Person", "name": "Stephan" } },
+      { "@type": "OrganizationRole", "roleName": "drums",    "member": { "@type": "Person", "name": "Arvid" } },
+      { "@type": "OrganizationRole", "roleName": "bas",      "member": { "@type": "Person", "name": "Ewout" } },
+      { "@type": "OrganizationRole", "roleName": "trompet",  "member": { "@type": "Person", "name": "Felix" } }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="img/favicon.png?v=2">
 
@@ -49,7 +80,10 @@
     <section class="hero">
       <img class="hero__bg" src="img/hero.jpg" alt="BROOS live">
       <div class="hero__content">
-        <img class="hero__logo" src="img/logo-diamond.png" alt="BROOS logo">
+        <h1 class="hero__title">
+          <img class="hero__logo" src="img/logo-diamond.png" alt="BROOS">
+          <span class="sr-only">, band uit Utrecht</span>
+        </h1>
       </div>
     </section>
 
@@ -197,7 +231,7 @@
 
   <footer class="footer">
     <img class="footer__logo" src="img/logo-square.png" alt="" width="56" height="56" loading="lazy">
-    <p>© <span id="year"></span> BROOS. Blijf dansen.</p>
+    <p>© <span id="year"></span> BROOS · gemaakt in Utrecht. Blijf dansen.</p>
     <p class="footer__press">Voor bookers:
       <a href="mailto:broos.deband@gmail.com?subject=Presskit%20en%20rider%20BROOS">presskit en rider opvragen</a>
     </p>

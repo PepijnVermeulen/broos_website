@@ -241,8 +241,52 @@ function setupTracking() {
   });
 }
 
+// ---------- structured data for search engines ----------
+// Upcoming shows as schema.org MusicEvents, so Google can list them in
+// event results. Built from SHOWS above: nothing to edit here.
+function amsterdamOffset(iso) {
+  // CEST (+02:00) from the last Sunday of March to the last Sunday of October
+  const [y, m, d] = iso.split("-").map(Number);
+  const lastSunday = month => { const t = new Date(Date.UTC(y, month, 0)); return t.getUTCDate() - t.getUTCDay(); };
+  const summer = (m > 3 && m < 10) || (m === 3 && d >= lastSunday(3)) || (m === 10 && d < lastSunday(10));
+  return summer ? "+02:00" : "+01:00";
+}
+
+function addEventData() {
+  const events = upcomingShows().map(show => {
+    const offer = { "@type": "Offer", priceCurrency: "EUR",
+      availability: show.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock" };
+    const tba = String(show.tickets).toLowerCase() === "tba";
+    if (show.tickets && !tba) offer.url = show.tickets;
+    if (!show.tickets) offer.price = 0;
+    const event = {
+      "@type": "MusicEvent",
+      name: `BROOS${isAcoustic(show) ? " (akoestisch)" : ""} @ ${show.venue}`,
+      startDate: show.time ? `${show.date}T${show.time}:00${amsterdamOffset(show.date)}` : show.date,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: show.venue,
+        address: { "@type": "PostalAddress", addressLocality: show.city, addressCountry: "NL" } },
+      performer: [{ "@id": "https://broos-deband.nl/#band", "@type": "MusicGroup", name: "BROOS" },
+        ...(show.support || []).map(name => ({ "@type": "MusicGroup", name }))],
+      organizer: { "@type": "Organization", name: show.venue },
+      image: "https://broos-deband.nl/img/og-image.jpg",
+      url: "https://broos-deband.nl/#live",
+    };
+    if (!tba) event.offers = offer;
+    if (!show.tickets) event.isAccessibleForFree = true;
+    return event;
+  });
+  if (!events.length) return;
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": events });
+  document.head.appendChild(script);
+}
+
 // ---------- RUN ----------
 renderShows();
+addEventData();
 renderMarquee();
 setupNav();
 setupLightbox();
