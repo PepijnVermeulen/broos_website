@@ -29,6 +29,7 @@ const SHOWS = [
   { date: "2027-06-05", venue: "Moira", city: "Utrecht", support: ["Sophie Josephine"], tickets: "tba" },
   { date: "2027-06-11", time: "19:00", venue: "Luxor", city: "Arnhem", tickets: "https://www.luxorlive.nl/agenda/broos/" },
 {date: "2027-06-18", time: "23:00", venue: "'t Oude Pothuys", city: "Utrecht",},
+  { date: "2027-10-31", time: "16:00", venue: "Utrechticana, Café Keet", city: "Utrecht", type: "akoestisch" },
 ];
 
 // ---------- NEWS (scrolling strip) ----------
