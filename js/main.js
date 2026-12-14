@@ -10,6 +10,7 @@
 //   support  ["Artist A", "Artist B"]                  (optional)
 //   tickets  ticket link; none = "Gratis", "tba" = "Tickets t.b.a."
 //   soldOut  true shows "Uitverkocht"                  (optional)
+//   address  "Straat 1, 1234 AB", only for Google, not shown on the site (optional)
 
 const SHOWS = [
   { date: "2026-02-15", time: "21:00", venue: "Trapop!", city: "Utrecht" },
@@ -21,15 +22,15 @@ const SHOWS = [
   { date: "2026-10-25", time: "21:00", venue: "USBB Festival, de Nijverheid", city: "Utrecht" },
   { date: "2026-11-01", time: "16:30", venue: "Gigant muziekcafe", city: "Apeldoorn" },
   { date: "2026-11-19", time: "21:30", venue: "Nablijfklub, Kantine", city: "Utrecht", tickets: "https://broedutrecht.nl/event/nablijf-klup-broed-editie/?utm_source=ig&utm_medium=social&utm_content=link_in_bios" },
-  { date: "2027-01-08", time: "20:00", venue: "Cinetol", city: "Amsterdam", support: ["JAZDA"], tickets: "https://cinetol.stager.co/shop/cinetol-tickets/events/111729970" },
-  { date: "2027-01-17", time: "16:30", venue: "Café Averechts", city: "Utrecht", type: "akoestisch" },
-  { date: "2027-02-05", time: "20:00", venue: "Tivoli Vredenburg", city: "Utrecht", tickets: "https://www.tivolivredenburg.nl/agenda/88615750/broos-05-02-2027", soldOut: true },
-  { date: "2027-02-12", time: "21:30", venue: "Café Classen", city: "Arnhem" },
-  { date: "2027-02-18", time: "20:30", venue: "Theater Mascini", city: "Amsterdam", type: "akoestisch", tickets: "https://www.theatermascini.nl/theater/1033-broos" },
-  { date: "2027-06-05", venue: "Moira", city: "Utrecht", support: ["Sophie Josephine"], tickets: "tba" },
-  { date: "2027-06-11", time: "19:00", venue: "Luxor", city: "Arnhem", tickets: "https://www.luxorlive.nl/agenda/broos/" },
-{date: "2027-06-18", time: "23:00", venue: "'t Oude Pothuys", city: "Utrecht",},
-  { date: "2027-10-31", time: "16:00", venue: "Utrechticana, Café Keet", city: "Utrecht", type: "akoestisch" },
+  { date: "2027-01-08", time: "20:00", venue: "Cinetol", city: "Amsterdam", address: "Tolstraat 182, 1074 VM", support: ["JAZDA"], tickets: "https://cinetol.stager.co/shop/cinetol-tickets/events/111729970" },
+  { date: "2027-01-17", time: "16:30", venue: "Café Averechts", city: "Utrecht", address: "Lijsterstraat 49, 3514 EE", type: "akoestisch" },
+  { date: "2027-02-05", time: "20:00", venue: "Tivoli Vredenburg", city: "Utrecht", address: "Vredenburgkade 11, 3511 WC", tickets: "https://www.tivolivredenburg.nl/agenda/88615750/broos-05-02-2027", soldOut: true },
+  { date: "2027-02-12", time: "21:30", venue: "Café Classen", city: "Arnhem", address: "Beekstraat 25, 6811 DV" },
+  { date: "2027-02-18", time: "20:30", venue: "Theater Mascini", city: "Amsterdam", address: "Zeedijk 24A, 1012 AZ", type: "akoestisch", tickets: "https://www.theatermascini.nl/theater/1033-broos" },
+  { date: "2027-06-05", venue: "Moira", city: "Utrecht", address: "Wolvenstraat 10", support: ["Sophie Josephine"], tickets: "tba" },
+  { date: "2027-06-11", time: "19:00", venue: "Luxor", city: "Arnhem", address: "Willemsplein 10, 6811 KB", tickets: "https://www.luxorlive.nl/agenda/broos/" },
+{date: "2027-06-18", time: "23:00", venue: "'t Oude Pothuys", city: "Utrecht", address: "Oudegracht 279, 3511 PA",},
+  { date: "2027-10-31", time: "16:00", venue: "Utrechticana, Café Keet", city: "Utrecht", address: "Kanaalweg 30, 3526 KM", type: "akoestisch" },
 ];
 
 // ---------- NEWS (scrolling strip) ----------
@@ -273,6 +274,11 @@ function addEventData() {
       image: "https://broos-deband.nl/img/og-image.jpg",
       url: "https://broos-deband.nl/#live",
     };
+    if (show.address) {
+      const [street, postcode] = show.address.split(",").map(t => t.trim());
+      event.location.address.streetAddress = street;
+      if (postcode) event.location.address.postalCode = postcode;
+    }
     if (!tba) event.offers = offer;
     if (!show.tickets) event.isAccessibleForFree = true;
     return event;
